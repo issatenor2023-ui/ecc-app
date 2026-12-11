@@ -1,7 +1,7 @@
 {
-  "name": "ECC — Catalogue des compétences, agents et commandes",
-  "short_name": "ECC",
-  "description": "328 compétences, 72 agents et 99 commandes pour Claude Code, Codex, Cursor et douze autres outils.",
+  "name": "Nimba ECC — Compétences, agents et commandes",
+  "short_name": "Nimba ECC",
+  "description": "Nimba ECC : 328 compétences, 72 agents et 99 commandes pour Claude Code, Codex, Cursor et douze autres outils.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

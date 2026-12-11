@@ -115,7 +115,25 @@ footer a:hover{color:var(--accent)}
 @media(max-width:520px){.top-actions .ghost{display:none}.stat b{font-size:26px}nav.tabs button{font-size:13px;padding:7px 9px}}
 @media(max-width:860px){.copy{opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.fab{position:fixed;left:20px;bottom:20px;z-index:70;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:999px;padding:10px 16px;font:600 13.5px/1 ui-sans-serif,system-ui,sans-serif;cursor:pointer;box-shadow:0 14px 34px -14px rgba(0,0,0,.5)}
+.fab:hover{filter:brightness(1.06)}
+dialog#pwadlg{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--txt);max-width:430px;width:calc(100% - 40px);padding:22px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+dialog#pwadlg::backdrop{background:rgba(8,10,14,.55)}
+dialog#pwadlg h3{margin:0 0 10px;font-size:17px}
+dialog#pwadlg ol{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.6}
+dialog#pwadlg li{margin-bottom:6px}
+dialog#pwadlg b{color:var(--txt)}
+dialog#pwadlg .btn{padding:9px 16px}
+@media(max-width:520px){.fab{padding:9px 13px;font-size:12.5px}}
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f1218">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ECC">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 </head>
 <body>
 <header class="top"><div class="topin">
@@ -328,6 +346,31 @@ document.addEventListener('keydown',function(e){
 var h=(location.hash||'').replace('#','');
 var valid=['apercu','skills','agents','cmds','install'];
 go(valid.indexOf(h)>-1?h:'apercu',false);
+})();
+</script>
+
+<button class="fab" id="fab" type="button"><span aria-hidden="true">&#8681;</span> Installer le raccourci</button>
+<dialog id="pwadlg">
+<h3>Installer ECC sur cet appareil</h3>
+<ol>
+<li><b>Android / Chrome</b> : menu &#8942; puis &laquo;&nbsp;Installer l&rsquo;application&nbsp;&raquo; ou &laquo;&nbsp;Ajouter &agrave; l&rsquo;&eacute;cran d&rsquo;accueil&nbsp;&raquo;.</li>
+<li><b>iPhone / Safari</b> : bouton Partager, puis &laquo;&nbsp;Sur l&rsquo;&eacute;cran d&rsquo;accueil&nbsp;&raquo;.</li>
+<li><b>Ordinateur</b> : ic&ocirc;ne d&rsquo;installation dans la barre d&rsquo;adresse, ou menu &#8942; &rsaquo; &laquo;&nbsp;Installer ECC&nbsp;&raquo;.</li>
+</ol>
+<p style="color:var(--muted);font-size:12.5px;margin:0 0 16px">Une fois install&eacute;e, la page s&rsquo;ouvre en plein &eacute;cran et fonctionne hors connexion.</p>
+<button class="btn primary" id="pwaclose" type="button">Compris</button>
+</dialog>
+<script>
+(function(){
+ var fab=document.getElementById('fab'), dlg=document.getElementById('pwadlg'), deferred=null;
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e});
+ fab.addEventListener('click',function(){
+  if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null})}
+  else if(dlg.showModal){dlg.showModal()} else {window.alert('Menu du navigateur > Installer l\'application')}
+ });
+ document.getElementById('pwaclose').addEventListener('click',function(){if(dlg.close)dlg.close()});
+ window.addEventListener('appinstalled',function(){fab.style.display='none'});
+ if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 })();
 </script>
 </body>
